@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /notrack/
+
+Sitemap: https://avaperez34.github.io/goldencollar-si/sitemap.xml

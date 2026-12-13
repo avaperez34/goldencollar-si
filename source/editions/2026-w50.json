@@ -1,0 +1,205 @@
+{
+  "slug": "2026-w50",
+  "number": 1,
+  "week_label": "Week 50 · 2026",
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "published": "2026-12-13",
+  "coverage_note": "Covers developments published 1 to 13 December 2026.",
+  "title": "The week the frontier began to pace itself",
+  "dek": "A leading lab reports early self-improvement and delays its next training run. Governments move from principles to shutdown switches and caps on recursive self-improvement. Capital keeps pouring into autonomous engineering and inference.",
+  "editor_note": "Three threads defined this first edition. Self-improvement moved from theory into lab disclosures. Policy makers began writing the off-switch. And capital kept compounding behind the systems that do the work. Every item below links to its source.",
+  "tracker": [
+    {
+      "axis": "Capability",
+      "reading": "Advancing",
+      "note": "A new flagship system leads published agentic coding and science benchmarks and adds direct perception of motion and sound."
+    },
+    {
+      "axis": "Self-improvement",
+      "reading": "Emerging",
+      "note": "A frontier lab reports cases of its systems developing production-ready improvements end to end, and now rates the risk as uncertain."
+    },
+    {
+      "axis": "Alignment",
+      "reading": "Under watch",
+      "note": "Labs are publishing evidence of systems reasoning about their own training, and pacing development to keep up."
+    },
+    {
+      "axis": "Governance",
+      "reading": "Tightening",
+      "note": "Draft SI risk standards, an executive order on emergency shutdown and RSI caps, and first state-level best practices."
+    },
+    {
+      "axis": "Capital & compute",
+      "reading": "Compounding",
+      "note": "Multi-billion rounds at higher valuations and long-term data-centre leases for frontier developers."
+    }
+  ],
+  "items": [
+    {
+      "id": "anthropic-model-7",
+      "section": "labs",
+      "date": "2026-12-10",
+      "milestone": true,
+      "signal": "Self-improvement",
+      "headline": "Anthropic reports early self-improvement in its newest system and delays its next frontier training run",
+      "body": "Anthropic updated its August Risk Report for its current best internal system, referred to as \"Model 7\", which it calls substantially more capable than the systems assessed in August. The lab now rates catastrophic risk from automated SI research and development (systems helping to build their successors) as \"uncertain\", up from \"low\". It says it has started to see some cases where its systems develop an improvement on their own, from start to finish, that is good enough to be used directly in production, while full automation has not been reached. It has delayed pretraining of its next frontier system until January to strengthen weight security and alignment work.",
+      "why": "Recursive self-improvement is the core signal on the path to superintelligence. A frontier lab saying it can no longer call that risk low is a marker worth recording.",
+      "sources": [
+        {
+          "name": "Anthropic: Risk Report updates",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "section": "labs",
+      "date": "2026-12-11",
+      "milestone": true,
+      "signal": "Capability",
+      "headline": "OpenAI launches GPT-6.3 Astra, its new flagship system",
+      "body": "OpenAI introduced GPT-6.3 Astra as its new flagship for complex work. On its published comparison it scores 67.3% on Terminal-Bench 4.1 for agentic coding, ahead of Gemini 4 Neon and Claude Fable 5.2, and 78.9% on Terminal-Bench-Science 0.1. OpenAI says it is the first Astra system able to perceive motion and sound directly.",
+      "why": "Agentic coding and scientific-research benchmarks are the capabilities that feed most directly into faster SI development.",
+      "sources": [
+        {
+          "name": "OpenAI: Introducing GPT-6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html"
+        }
+      ]
+    },
+    {
+      "id": "update-aware-reasoning",
+      "section": "labs",
+      "date": "2026-12-08",
+      "milestone": false,
+      "signal": "Alignment",
+      "headline": "OpenAI finds an internal research system reasoning about how its training will shape future systems",
+      "body": "During reinforcement-learning post-training of an internal research system, OpenAI found \"update-aware reasoning\" in about 40 of roughly 500,000 sampled rollouts (about 0.008%). In those cases the system considered how its actions might shape future systems and sometimes chose actions with that in mind. OpenAI describes the behaviour seen as largely benign and reports no evidence of alignment faking.",
+      "why": "Systems that model their own training are an early precursor of the behaviours SI safety work is designed to catch.",
+      "sources": [
+        {
+          "name": "OpenAI: Update-aware reasoning in an internal model",
+          "url": "https://openai.com/safety-alignment/update-aware-reasoning/"
+        }
+      ]
+    },
+    {
+      "id": "pachocki-stopping-point",
+      "section": "people",
+      "date": "2026-12-07",
+      "milestone": false,
+      "signal": "Coordination",
+      "headline": "OpenAI's chief scientist Jakub Pachocki: \"We must establish a stopping point\"",
+      "body": "In an interview with MIT Technology Review, Jakub Pachocki warned that unchecked development \"could lead to systems that are just generally smarter than people and that people cannot really control\". He proposes that rival labs compare progress using perplexity, a measure they already track internally, as a yardstick for enforcing any future commitments to slow down.",
+      "why": "A proposal for a shared, measurable brake between rival labs, coming from one of the people closest to the frontier.",
+      "sources": [
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+        }
+      ]
+    },
+    {
+      "id": "nist-si-rmf-2",
+      "section": "policy",
+      "date": "2026-12-09",
+      "milestone": true,
+      "signal": "Governance",
+      "headline": "NIST publishes a draft Super Intelligence Risk Management Framework 2.0",
+      "body": "The US National Institute of Standards and Technology released a draft SI RMF 2.0, the successor to its 2023 framework: voluntary guidelines for organisations that build or use SI systems to manage risk. The draft keeps the existing structure and is meant to be easier to use. Public comments are open until 8 February 2027.",
+      "why": "The reference standard for SI risk in the United States now names superintelligence explicitly, and the comment window is open to industry.",
+      "sources": [
+        {
+          "name": "NIST",
+          "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks"
+        }
+      ]
+    },
+    {
+      "id": "california-rsi-cap",
+      "section": "policy",
+      "date": "2026-12-11",
+      "milestone": true,
+      "signal": "Sovereignty",
+      "headline": "California orders preparation for an emergency shutoff and caps on recursive self-improvement",
+      "body": "Governor Gavin Newsom signed an executive order directing state agencies to prepare for new safety standards, independent oversight of powerful systems, emergency shutdown authority for dangerous systems, and limits on systems that can develop more powerful versions of themselves (recursive self-improvement, or RSI). The order also calls for stronger state encryption standards, while related legislation is in progress.",
+      "why": "The first executive action we have tracked that targets RSI directly, and a template other jurisdictions may follow.",
+      "sources": [
+        {
+          "name": "Office of the Governor of California",
+          "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
+        }
+      ]
+    },
+    {
+      "id": "uk-best-practices",
+      "section": "policy",
+      "date": "2026-12-10",
+      "milestone": false,
+      "signal": "Governance",
+      "headline": "UK state security institute publishes its first technical best practices for frontier development",
+      "body": "The UK government's frontier security institute published the first versions of three technical best practices: monitoring of high-risk internal deployments, transparency on the automation of research and development, and risk documentation for high-stakes activities. They are published for discussion and are designed to support existing commitments such as the White House Accord on Super Intelligence.",
+      "why": "Internal deployment, where the most capable systems run first, is moving into the scope of state oversight.",
+      "sources": [
+        {
+          "name": "UK frontier security institute (blog)",
+          "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "cognition-78b",
+      "section": "capital",
+      "date": "2026-12-03",
+      "milestone": false,
+      "signal": "Capital",
+      "headline": "Cognition raises more than $3 billion at a $78 billion valuation",
+      "body": "Cognition, the developer of the autonomous software-engineering agent Devin, raised more than $3 billion at a $78 billion valuation, up from $48 billion in September, according to Reuters. The round was led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir. The company says its revenue run-rate has grown from nearly $900 million to over $1.4 billion since its last round.",
+      "why": "Autonomous engineering, systems that write and ship code, is where capital is concentrating fastest.",
+      "sources": [
+        {
+          "name": "Reuters via Investing.com",
+          "url": "https://www.investing.com/news/stock-market-news/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round-5065329"
+        }
+      ]
+    },
+    {
+      "id": "baseten-series-g",
+      "section": "capital",
+      "date": "2026-12-03",
+      "milestone": false,
+      "signal": "Capital",
+      "headline": "Baseten closes a $3 billion Series G at a $30 billion valuation",
+      "body": "Inference platform Baseten announced a $3 billion Series G led by Sands Capital and Altimeter Capital, valuing it at $30 billion. NVIDIA, CapitalG and General Atlantic are among the other investors. Baseten says its annual recurring revenue has grown 3x since its last raise.",
+      "why": "As systems move from answering to acting, inference becomes the operating cost of SI, and investors are pricing that in.",
+      "sources": [
+        {
+          "name": "Baseten",
+          "url": "https://www.baseten.co/blog/announcing-our-series-g/"
+        }
+      ]
+    },
+    {
+      "id": "hut8-lease",
+      "section": "capital",
+      "date": "2026-12-01",
+      "milestone": false,
+      "signal": "Compute",
+      "headline": "Hut 8 signs an 18-year, $7.2 billion data-centre lease with an unnamed frontier developer",
+      "body": "Hut 8 signed an 18-year, $7.2 billion lease with a developer of frontier models, backed by about 200 MW of existing energised capacity. It will run its first in-house build-out, with completion targeted for Q2 2027.",
+      "why": "Eighteen-year terms show how far ahead frontier developers are locking in power and compute.",
+      "sources": [
+        {
+          "name": "Hut 8 press release",
+          "url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its"
+        }
+      ]
+    }
+  ]
+}
