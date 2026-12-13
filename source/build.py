@@ -363,6 +363,15 @@ def build() -> None:
   <div class="card rv"><h3>Members' service</h3><p class="muted">In preparation for SI leaders. Requests received now are reviewed first.</p></div>
   <div class="card rv"><h3>Discretion</h3><p class="muted">Requests are read personally and are never published or shared.</p></div>
 </div>
+<h2 id="what-members-receive" class="gh">What members receive <span class="sig">In preparation</span></h2>
+<p class="muted">The members' service is coming soon; none of the following is live yet. It is planned to include:</p>
+<ul class="member-benefits">
+  <li><b>An expanded private weekly brief</b> with deeper analysis.</li>
+  <li><b>A quarterly SI outlook</b> on the trajectory of superintelligence.</li>
+  <li><b>Invitation-only roundtables</b>, in person and online.</li>
+  <li><b>Curated introductions</b> between members.</li>
+  <li><b>Priority access</b> to partner initiatives in the Gulf and Asia.</li>
+</ul>
 <h2 id="request" class="gh">Request membership</h2>
 {form_html('membership')}
 <h2 class="gh">Only want the weekly briefing?</h2>
