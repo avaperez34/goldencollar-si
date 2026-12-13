@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /notrack/
 
-Sitemap: https://avaperez34.github.io/goldencollar-si/sitemap.xml
+Sitemap: https://goldcollar.si/sitemap.xml

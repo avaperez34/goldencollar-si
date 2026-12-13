@@ -1,11 +1,11 @@
-# GoldenCollar.si — build notes
+# GoldCollar.si — build notes
 
 Weekly intelligence briefing on the advance of superintelligence (SI) for SI leaders. Built 13 Dec 2026 (Europe/Paris).
 
 - Repo: https://github.com/avaperez34/goldencollar-si (public). GitHub Pages via Actions (`.github/workflows/pages.yml`).
-- Live (until the domain is Dan's): https://avaperez34.github.io/goldencollar-si/
-- Domain goldencollar.si: NOT registered as of 13 Dec 2026 (register.si RDAP: "not found"). Spaceship lists .si at $11.88/yr ($10.98 first-year promo), renewal $11.98/yr.
-- GA4: property "GoldenCollar.si" 569472584 in account 418757102, web stream 16540133109, measurement ID G-4RFBHTPB8M.
+- Live: https://goldcollar.si/ (fallback https://avaperez34.github.io/goldencollar-si/)
+- Domain goldcollar.si: registered 2 Nov 2026, active (register.si RDAP); Dan's at Spaceship.
+- GA4: property "GoldCollar.si" 569472584 in account 418757102, web stream 16540133109, measurement ID G-4RFBHTPB8M.
   Installed at build time with /workspace/infinitle/work/shared/seo.py install_gtag (notrack-aware; ?notrack=1 or /notrack/ excludes a device).
 - Forms: FormSubmit AJAX, same alias as Dan's other sites (seo.CONTACT_FORM_ENDPOINT). The inbox address is never in the HTML.
 - Standalone: no Infinitle network links.
@@ -41,8 +41,7 @@ External source URLs are the only place such letters may appear (lowercase, insi
    (plus any other page whose output changed: diff repo_stage against the repo, or simply push all text files).
 5. The push triggers the Pages workflow. If it fails with "try again later", run workflow_dispatch on pages.yml.
 
-## Switching to goldencollar.si (once registered and owned by Dan)
-1. DNS at the registrar: A @ 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153;
-   AAAA @ 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153; CNAME www -> avaperez34.github.io.
-2. In build.py set CUSTOM_DOMAIN = "goldencollar.si" (writes CNAME, switches canonical/OG/sitemap/feed URLs), rebuild, stage, push everything.
-3. Repo Settings > Pages: custom domain goldencollar.si, then Enforce HTTPS. Add to Search Console and submit sitemap.xml.
+## Rebrand (13 Dec 2026, t203u)
+The domain is goldcollar.si (not goldencollar.si): registered 2 Nov 2026, active. Brand is GoldCollar.
+CUSTOM_DOMAIN = "goldcollar.si" is set; build writes CNAME goldcollar.si. The repo stays avaperez34/goldencollar-si.
+DNS: A @ 185.199.108-111.153, AAAA @ 2606:50c0:8000-8003::153, CNAME www -> avaperez34.github.io. Then Pages custom domain + Enforce HTTPS.

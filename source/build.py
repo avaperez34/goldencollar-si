@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GoldenCollar.si static site generator.
+"""GoldCollar.si static site generator.
 
 Reads editions/*.json (one file per weekly briefing) and writes site/.
 Run:  python3 build.py
@@ -20,14 +20,14 @@ EDITIONS = ROOT / "editions"
 OUT = ROOT / "site"
 
 # ---- Config -------------------------------------------------------------
-# While goldencollar.si is not registered, the site lives on GitHub Pages.
-# Once the domain is Dan's and DNS points to GitHub Pages, set CUSTOM_DOMAIN
-# to "goldencollar.si": canonical/OG/sitemap URLs switch and a CNAME is written.
-CUSTOM_DOMAIN: str | None = None
+# The site is served on goldcollar.si (Dan, Spaceship). The GitHub Pages fallback is avaperez34.github.io/goldencollar-si/.
+# If CUSTOM_DOMAIN is None the site uses the github.io URL; otherwise CUSTOM_DOMAIN
+# ("goldcollar.si"): canonical/OG/sitemap URLs switch and a CNAME is written.
+CUSTOM_DOMAIN: str | None = "goldcollar.si"
 PAGES_URL = "https://avaperez34.github.io/goldencollar-si/"
 SITE_URL = f"https://{CUSTOM_DOMAIN}/" if CUSTOM_DOMAIN else PAGES_URL
-SITE_NAME = "Golden Collar"
-BRAND = "GoldenCollar.si"
+SITE_NAME = "GoldCollar"
+BRAND = "GoldCollar.si"
 GA_ID = "G-4RFBHTPB8M"
 FORM_ID = "f742e86f1696e33f5082bdb51683e17e"  # FormSubmit alias (never the inbox address)
 FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap"
@@ -99,7 +99,7 @@ def page(*, path: str, title: str, desc: str, body: str, depth: int, active: str
 <meta property="og:url" content="{E(url)}">
 <meta property="og:image" content="{E(SITE_URL)}assets/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Golden Collar: the intelligence briefing for the superintelligence elite">
+<meta property="og:image:alt" content="GoldCollar: the intelligence briefing for the superintelligence elite">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(full_title)}">
 <meta name="twitter:description" content="{E(desc)}">
@@ -107,7 +107,7 @@ def page(*, path: str, title: str, desc: str, body: str, depth: int, active: str
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{r}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="Golden Collar weekly briefing" href="{SITE_URL}weekly/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="GoldCollar weekly briefing" href="{SITE_URL}weekly/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{r}assets/css/style.css">
@@ -116,7 +116,7 @@ def page(*, path: str, title: str, desc: str, body: str, depth: int, active: str
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap hdr">
-  <a class="brand" href="{r}" aria-label="Golden Collar home">{MARK}<span>Golden<em>Collar</em></span></a>
+  <a class="brand" href="{r}" aria-label="GoldCollar home">{MARK}<span>Gold<em>Collar</em></span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
   <nav id="nav" class="nav" aria-label="Main">{nav_html}<a class="nav-cta" href="{r}membership/#request">Request membership</a></nav>
 </div></header>
@@ -125,7 +125,7 @@ def page(*, path: str, title: str, desc: str, body: str, depth: int, active: str
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="fgrid">
-    <div><a class="brand small" href="{r}">{MARK}<span>Golden<em>Collar</em></span></a>
+    <div><a class="brand small" href="{r}">{MARK}<span>Gold<em>Collar</em></span></a>
       <p class="muted">The intelligence briefing for the superintelligence elite. Every item dated and sourced.</p></div>
     <nav aria-label="Footer"><a href="{r}weekly/">Weekly archive</a><a href="{r}about/">About</a><a href="{r}membership/">Membership</a><a href="{r}privacy/">Privacy</a><a href="{SITE_URL}weekly/feed.xml">RSS</a></nav>
   </div>
@@ -190,7 +190,7 @@ def form_html(kind: str) -> str:
     <div class="field"><label for="gc-org">Organisation</label><input id="gc-org" type="text" name="organisation" autocomplete="organization" maxlength="200"></div>
     <div class="field"><label for="gc-role">Role</label><select id="gc-role" name="role" required>{opts}</select></div>
   </div>
-  <div class="field"><label for="gc-msg">Your work in SI</label><textarea id="gc-msg" name="message" required maxlength="6000" placeholder="A few lines about your work in superintelligence and what you would like from Golden Collar."></textarea></div>
+  <div class="field"><label for="gc-msg">Your work in SI</label><textarea id="gc-msg" name="message" required maxlength="6000" placeholder="A few lines about your work in superintelligence and what you would like from GoldCollar."></textarea></div>
   <label class="check"><input type="checkbox" name="weekly_briefing" value="yes" checked> Also send me the weekly briefing</label>
   <button type="submit">Request membership</button>
   <p class="form-ok" hidden role="status"></p><p class="form-err" hidden role="alert"></p>
@@ -227,7 +227,7 @@ def build() -> None:
   <div class="wrap hero-in">
     <p class="kicker rv">For SI leaders only</p>
     <h1 class="rv">The intelligence briefing for the <em>superintelligence</em> elite.</h1>
-    <p class="lead rv">Golden Collar tracks the advance of superintelligence every week: the labs, the people, the capital and the states shaping SI. Concise, dated, sourced.</p>
+    <p class="lead rv">GoldCollar tracks the advance of superintelligence every week: the labs, the people, the capital and the states shaping SI. Concise, dated, sourced.</p>
     <div class="hero-cta rv">
       <a class="btn gold" href="weekly/{latest['slug']}/">Read this week's briefing</a>
       <a class="btn ghost" href="membership/#request">Request membership</a>
@@ -269,8 +269,8 @@ def build() -> None:
   {form_html('briefing')}
 </div></section>
 """
-    pages.append(page(path="", title="Golden Collar | The superintelligence intelligence briefing",
-                      desc="Golden Collar is the weekly intelligence briefing on the advance of superintelligence (SI), for the founders, researchers, investors and leaders shaping it.",
+    pages.append(page(path="", title="GoldCollar | The superintelligence intelligence briefing",
+                      desc="GoldCollar is the weekly intelligence briefing on the advance of superintelligence (SI), for the founders, researchers, investors and leaders shaping it.",
                       body=home, depth=0, active="", jsonld=[org, website]))
 
     # ---- Weekly archive ----
@@ -285,7 +285,7 @@ def build() -> None:
 </div></section>
 <section class="band"><div class="wrap narrow"><ol class="archive">{rows}</ol>
 <div class="signup-mini">{form_html('briefing')}</div></div></section>"""
-    pages.append(page(path="weekly/", title="Weekly briefing archive", desc="Archive of the Golden Collar weekly briefing on the advance of superintelligence.", body=arch, depth=1, active="weekly"))
+    pages.append(page(path="weekly/", title="Weekly briefing archive", desc="Archive of the GoldCollar weekly briefing on the advance of superintelligence.", body=arch, depth=1, active="weekly"))
 
     # ---- Editions ----
     for idx, e in enumerate(eds):
@@ -329,12 +329,12 @@ def build() -> None:
     # ---- About ----
     about = """<section class="page-head"><div class="wrap narrow">
 <p class="crumb"><a href="../">Home</a> / About</p>
-<h1>About Golden Collar</h1>
+<h1>About GoldCollar</h1>
 <p class="lead">An independent intelligence briefing on the advance of superintelligence, written for the people and companies shaping it.</p>
 </div></section>
 <section class="band"><div class="wrap narrow prose">
 <h2>Who it is for</h2>
-<p>Golden Collar is written for the golden-collar class of the SI era: founders and executives of SI labs and companies, researchers, investors, and the sovereign and corporate leaders who set strategy around superintelligence. It is deliberately selective in its audience and in what it covers.</p>
+<p>GoldCollar is written for the gold-collar class of the SI era: founders and executives of SI labs and companies, researchers, investors, and the sovereign and corporate leaders who set strategy around superintelligence. It is deliberately selective in its audience and in what it covers.</p>
 <h2>What we track</h2>
 <p>Each week we follow four lenses: <strong>Labs &amp; Companies</strong> (frontier systems and the teams building them), <strong>People</strong> (the researchers and leaders whose decisions move the field), <strong>Capital</strong> (funding, valuations, compute and energy) and <strong>Policy &amp; Sovereignty</strong> (standards, law and national strategy for SI).</p>
 <p>The SI Advance Tracker distils each week into an editorial reading across capability, self-improvement, alignment, governance, and capital and compute, alongside a running timeline of milestones.</p>
@@ -343,19 +343,19 @@ def build() -> None:
 <li>Every item is dated and links to a primary or reputable public source.</li>
 <li>We do not publish rumours, invented figures or unverified quotes. If we cannot verify it, it is not in the briefing.</li>
 <li>Our readings are editorial judgments and are labelled as such.</li>
-<li>Golden Collar is independent and is not affiliated with any lab, company or government mentioned.</li>
+<li>GoldCollar is independent and is not affiliated with any lab, company or government mentioned.</li>
 </ul>
 <h2>Today and next</h2>
-<p>Golden Collar starts as a public weekly briefing. A members' service for SI leaders is in preparation; membership is by request and reviewed personally.</p>
+<p>GoldCollar starts as a public weekly briefing. A members' service for SI leaders is in preparation; membership is by request and reviewed personally.</p>
 <p><a class="btn gold" href="../membership/#request">Request membership</a></p>
 </div></section>"""
-    pages.append(page(path="about/", title="About", desc="Golden Collar is an independent weekly intelligence briefing on the advance of superintelligence (SI), for the leaders shaping it.", body=about, depth=1, active="about"))
+    pages.append(page(path="about/", title="About", desc="GoldCollar is an independent weekly intelligence briefing on the advance of superintelligence (SI), for the leaders shaping it.", body=about, depth=1, active="about"))
 
     # ---- Membership ----
     mem = f"""<section class="page-head"><div class="wrap narrow">
 <p class="crumb"><a href="../">Home</a> / Membership</p>
 <h1>Membership</h1>
-<p class="lead">Golden Collar is built for SI leaders: founders, researchers, investors, and sovereign and corporate decision-makers. Membership is by request.</p>
+<p class="lead">GoldCollar is built for SI leaders: founders, researchers, investors, and sovereign and corporate decision-makers. Membership is by request.</p>
 </div></section>
 <section class="band"><div class="wrap narrow">
 <div class="cards3">
@@ -369,7 +369,7 @@ def build() -> None:
 {form_html('briefing')}
 <p class="muted small">By sending a form you agree to our <a href="../privacy/">privacy notice</a>.</p>
 </div></section>"""
-    pages.append(page(path="membership/", title="Membership", desc="Request membership of Golden Collar or receive the weekly superintelligence briefing.", body=mem, depth=1, active="membership"))
+    pages.append(page(path="membership/", title="Membership", desc="Request membership of GoldCollar or receive the weekly superintelligence briefing.", body=mem, depth=1, active="membership"))
 
     # ---- Privacy ----
     upd = fmt_date(date.today().isoformat())
@@ -389,7 +389,7 @@ def build() -> None:
 <p>For a privacy question, please use the <a href="../membership/">membership form</a> and choose "Other".</p>
 <p class="muted">This page was last updated on {upd}.</p>
 </div></section>"""
-    pages.append(page(path="privacy/", title="Privacy", desc="How Golden Collar handles form submissions, analytics and cookies.", body=priv, depth=1))
+    pages.append(page(path="privacy/", title="Privacy", desc="How GoldCollar handles form submissions, analytics and cookies.", body=priv, depth=1))
 
     # ---- 404 (served at any depth, so absolute links) ----
     nf = f"""<section class="page-head"><div class="wrap narrow center"><p class="kicker">404</p><h1>This page is not on the record.</h1>
@@ -407,7 +407,7 @@ def build() -> None:
     # notrack: device opt-out for analytics (not indexed, not linked publicly)
     (OUT / "notrack").mkdir(exist_ok=True)
     (OUT / "notrack/index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Analytics opt-out</title>
-<style>body{{background:#06070b;color:#e9e3d3;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}}a{{color:#d8b25a}}</style></head><body><main><h1 id="t">Analytics opt-out</h1><p id="m"></p><p><a href="../">Back to Golden Collar</a></p></main>
+<style>body{{background:#06070b;color:#e9e3d3;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}}a{{color:#d8b25a}}</style></head><body><main><h1 id="t">Analytics opt-out</h1><p id="m"></p><p><a href="../">Back to GoldCollar</a></p></main>
 <script>(function(){{var k='infinitle_notrack',q=new URLSearchParams(location.search).get('notrack'),m=document.getElementById('m');try{{if(q==='0'){{localStorage.removeItem(k);m.textContent='Analytics is re-enabled on this device.';}}else{{localStorage.setItem(k,'1');m.textContent='Visits from this browser are now excluded from analytics. To undo, open this page with ?notrack=0.';}}}}catch(e){{m.textContent='Your browser blocked local storage, so the opt-out could not be saved.';}}}})();</script></body></html>""", encoding="utf-8")
 
     # sitemap, robots, feed
@@ -423,7 +423,7 @@ def build() -> None:
         f"<guid>{SITE_URL}weekly/{e['slug']}/</guid><pubDate>{format_datetime(datetime.strptime(e.get('published', e['end']), '%Y-%m-%d').astimezone())}</pubDate>"
         f"<description>{E(e['dek'])}</description></item>" for e in eds)
     (OUT / "weekly/feed.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Golden Collar weekly briefing</title><link>{SITE_URL}</link>'
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>GoldCollar weekly briefing</title><link>{SITE_URL}</link>'
         f"<description>The weekly intelligence briefing on the advance of superintelligence.</description><language>en</language>{items}</channel></rss>\n", encoding="utf-8")
     if CUSTOM_DOMAIN:
         (OUT / "CNAME").write_text(CUSTOM_DOMAIN + "\n")
@@ -433,7 +433,7 @@ def build() -> None:
     sys.path.insert(0, "/workspace/infinitle/work/shared")
     try:
         import seo  # type: ignore
-        n = seo.install_gtag(OUT, "goldencollar", GA_ID)
+        n = seo.install_gtag(OUT, "goldcollar", GA_ID)
         print("gtag installed on", n, "pages")
     except Exception as ex:  # pragma: no cover
         sys.exit(f"gtag install failed: {ex}")

@@ -35,7 +35,7 @@
       var h=f.querySelector('input[name="_honey"]');if(h&&h.value)return;if(!f.reportValidity())return;
       var data={},fd=new FormData(f);fd.forEach(function(v,k){if(k!=='_honey')data[k]=String(v).trim();});
       var kind=f.getAttribute('data-form')||'Form';
-      data.site='GoldenCollar.si';data._subject='GoldenCollar.si: '+kind;data._template='table';data._captcha='false';if(data.email)data._replyto=data.email;
+      data.site='GoldCollar.si';data._subject='GoldCollar.si: '+kind;data._template='table';data._captcha='false';if(data.email)data._replyto=data.email;
       var btn=f.querySelector('button[type="submit"]');if(btn)btn.disabled=true;if(er){er.hidden=true;er.textContent='';}
       fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};},function(){return{ok:r.ok,j:{}};});})
