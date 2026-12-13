@@ -54,7 +54,8 @@ def load_editions() -> list[dict]:
         for it in ed["items"]:
             assert it["section"] in SECTIONS, (f.name, it["id"], it["section"])
             assert it.get("sources"), (f.name, it["id"], "needs a source")
-        ed["items"].sort(key=lambda i: (list(SECTIONS).index(i["section"]), i["date"]), reverse=False)
+        ed["items"].sort(key=lambda i: i["date"], reverse=True)
+        ed["items"].sort(key=lambda i: list(SECTIONS).index(i["section"]))
         eds.append(ed)
     eds.sort(key=lambda e: e["end"], reverse=True)
     for n, ed in enumerate(reversed(eds), 1):
