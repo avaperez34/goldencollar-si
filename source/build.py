@@ -29,7 +29,7 @@ SITE_URL = f"https://{CUSTOM_DOMAIN}/" if CUSTOM_DOMAIN else PAGES_URL
 SITE_NAME = "GoldCollar"
 BRAND = "GoldCollar.si"
 GA_ID = "G-4RFBHTPB8M"
-FORM_ID = "f742e86f1696e33f5082bdb51683e17e"  # FormSubmit alias (never the inbox address)
+FORM_ID = "4473c1bc1128b8ed6e45355e2a83ff1a"  # FormSubmit alias (never the inbox address)
 FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap"
 SECTIONS = {
     "labs": ("Labs & Companies", "Frontier labs, systems and the companies building them."),
