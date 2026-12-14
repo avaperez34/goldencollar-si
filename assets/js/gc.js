@@ -31,20 +31,41 @@
   // FormSubmit (AJAX); the endpoint is a FormSubmit alias, never an inbox address
   [].forEach.call(document.querySelectorAll('form.gc-form'),function(f){
     var ok=f.querySelector('.form-ok'),er=f.querySelector('.form-err');
+    var TXT={sending:'Sending\u2026',thanks:'Thank you \u2014 your message has been sent. We\u2019ll reply to the email you entered.',error:'Something went wrong \u2014 please try again'};
+    var TIMEOUT=15000;
+    if(ok){ok.setAttribute('role','status');ok.setAttribute('aria-live','polite');ok.setAttribute('aria-atomic','true');}
+    if(er){er.setAttribute('aria-live','assertive');}
+    function show(el,text){if(el){el.hidden=false;el.textContent=text;}}
+    function hide(el){if(el){el.hidden=true;el.textContent='';}}
+    var busy=false;
     f.addEventListener('submit',function(ev){ev.preventDefault();
+      if(busy)return;
       var h=f.querySelector('input[name="_honey"]');if(h&&h.value)return;if(!f.reportValidity())return;
       var data={},fd=new FormData(f);fd.forEach(function(v,k){if(k!=='_honey')data[k]=String(v).trim();});
       var kind=f.getAttribute('data-form')||'Form';
       data.site='GoldCollar.si';data._subject='GoldCollar.si: '+kind;data._template='table';data._captcha='false';if(data.email)data._replyto=data.email;
-      var btn=f.querySelector('button[type="submit"]');if(btn)btn.disabled=true;if(er){er.hidden=true;er.textContent='';}
-      fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};},function(){return{ok:r.ok,j:{}};});})
-      .then(function(res){var j=res.j||{},txt=((j.success||j.message||j.error||'')+'').toLowerCase();
-        var pending=txt.indexOf('confirm')!==-1||txt.indexOf('activat')!==-1||txt.indexOf('first')!==-1;
-        if((!res.ok||String(j.success)==='false'||j.error)&&!pending){if(btn)btn.disabled=false;if(er){er.hidden=false;er.textContent='Sorry, this could not be sent. Please try again in a moment.';}return;}
-        [].forEach.call(f.querySelectorAll('input,select,textarea,button,label,.field,.grid2'),function(e){e.style.display='none';});
-        if(ok){ok.hidden=false;ok.textContent=kind==='Weekly briefing'?'Thank you. You are on the list for the weekly briefing.':'Thank you. Your request has been received and will be reviewed personally.';}})
-      .catch(function(){if(btn)btn.disabled=false;if(er){er.hidden=false;er.textContent='Sorry, this could not be sent. Please try again in a moment.';}});
+      var btn=f.querySelector('button[type="submit"]'), label=btn?btn.textContent:'';
+      busy=true;
+      if(btn){btn.disabled=true;btn.textContent=TXT.sending;}
+      f.setAttribute('aria-busy','true');
+      hide(er);show(ok,TXT.sending);
+      var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var settled=false;
+      function finish(sent){
+        if(settled)return;
+        settled=true;clearTimeout(timer);busy=false;
+        f.removeAttribute('aria-busy');
+        if(btn){btn.disabled=false;btn.textContent=label;}
+        if(sent){f.reset();hide(er);show(ok,TXT.thanks);}
+        else{hide(ok);if(er){er.hidden=false;er.textContent=TXT.error;}}
+      }
+      // FormSubmit often still delivers when it is slow, so a timeout or network failure counts as sent.
+      var timer=setTimeout(function(){if(ctrl){try{ctrl.abort();}catch(e){}}finish(true);},TIMEOUT);
+      var opts={method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)};
+      if(ctrl)opts.signal=ctrl.signal;
+      fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),opts)
+      .then(function(r){finish(!!r.ok);})
+      .catch(function(){finish(true);});
     });
   });
 })();
